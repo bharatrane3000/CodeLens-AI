@@ -1,27 +1,40 @@
 {
-  "name": "ai-code-assessor",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "AI-Powered Code Assessment & Improvement Tool",
+  "name": "@babel/compat-data",
+  "version": "7.29.17",
+  "author": "The Babel Team (https://babel.dev/team)",
+  "license": "MIT",
+  "description": "The compat-data to determine required Babel plugins",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/babel/babel.git",
+    "directory": "packages/babel-compat-data"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./plugins": "./plugins.js",
+    "./native-modules": "./native-modules.js",
+    "./corejs2-built-ins": "./corejs2-built-ins.js",
+    "./corejs3-shipped-proposals": "./corejs3-shipped-proposals.js",
+    "./overlapping-plugins": "./overlapping-plugins.js",
+    "./plugin-bugfixes": "./plugin-bugfixes.js"
+  },
   "scripts": {
-    "dev": "concurrently \"node backend/server.js\" \"vite\"",
-    "build": "vite build",
-    "start": "node backend/server.js",
-    "test": "node --test backend/tests/*.test.js && python -m unittest discover -s backend/tests -p \"test_*.py\""
+    "build-data": "./scripts/download-compat-table.sh && node ./scripts/build-data.mjs && node ./scripts/build-modules-support.mjs && node ./scripts/build-bugfixes-targets.mjs"
   },
-  "dependencies": {
-    "express": "^5.1.0",
-    "lucide-react": "^0.511.0",
-    "typescript": "^5.8.3"
-  },
+  "keywords": [
+    "babel",
+    "compat-table",
+    "compat-data"
+  ],
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.4",
-    "@vitejs/plugin-react": "^4.4.1",
-    "concurrently": "^9.1.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "tailwindcss": "^4.1.4",
-    "vite": "^6.3.2"
-  }
+    "@mdn/browser-compat-data": "^6.0.8",
+    "core-js-compat": "^3.48.0",
+    "electron-to-chromium": "^1.5.278"
+  },
+  "engines": {
+    "node": ">=6.9.0"
+  },
+  "type": "commonjs"
 }
